@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailYatri Lite - Ticket Booking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <h1>🚆 RailYatri <span>Lite</span></h1>
+      <nav>
+        <button id="navHome" class="nav-btn active">Book Ticket</button>
+        <button id="navBookings" class="nav-btn">My Bookings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== SEARCH SECTION ===================== -->
+    <section id="searchSection" class="section">
+      <div class="card search-card">
+        <h2>Find Trains</h2>
+        <form id="searchForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fromStation">From</label>
+              <input type="text" id="fromStation" placeholder="e.g. Lucknow" required>
+            </div>
+            <div class="form-group">
+              <label for="toStation">To</label>
+              <input type="text" id="toStation" placeholder="e.g. Delhi" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="journeyDate">Journey Date</label>
+              <input type="date" id="journeyDate" required>
+            </div>
+            <div class="form-group btn-group">
+              <button type="submit" class="btn-primary">Search Trains</button>
+            </div>
+          </div>
+        </form>
+        <p id="searchError" class="error-text hidden"></p>
+      </div>
+
+      <div id="trainResults" class="results-wrap"></div>
+    </section>
+
+    <!-- ===================== SEAT SELECTION ===================== -->
+    <section id="seatSection" class="section hidden">
+      <div class="card">
+        <button class="back-btn" id="backToSearch">&larr; Back to search</button>
+        <h2 id="seatTrainTitle">Select Seats</h2>
+        <p class="hint">Green = available, Red = booked, Blue = selected by you</p>
+        <div id="seatMap" class="seat-map"></div>
+        <div class="seat-summary">
+          <span id="selectedCount">0 seats selected</span>
+          <button id="proceedToPassengers" class="btn-primary" disabled>Enter Passenger Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PASSENGER FORM ===================== -->
+    <section id="passengerSection" class="section hidden">
+      <div class="card">
+        <button class="back-btn" id="backToSeats">&larr; Back to seats</button>
+        <h2>Passenger Details</h2>
+        <form id="passengerForm">
+          <div id="passengerFields"></div>
+          <button type="submit" class="btn-primary">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIRMATION ===================== -->
+    <section id="confirmSection" class="section hidden">
+      <div class="card confirm-card">
+        <div class="check-icon">✔</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Your PNR number is</p>
+        <div id="pnrDisplay" class="pnr-box"></div>
+        <p id="fareDisplay"></p>
+        <button id="bookAnother" class="btn-primary">Book Another Ticket</button>
+      </div>
+    </section>
+
+    <!-- ===================== MY BOOKINGS ===================== -->
+    <section id="bookingsSection" class="section hidden">
+      <div class="card">
+        <h2>My Bookings</h2>
+        <div class="pnr-lookup">
+          <input type="text" id="pnrInput" placeholder="Enter PNR number">
+          <button id="lookupBtn" class="btn-secondary">Check Status</button>
+        </div>
+        <div id="bookingDetails"></div>
+
+        <hr>
+        <h3>Saved on this device</h3>
+        <div id="savedPnrList" class="saved-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Mini Project - Railway Ticket Booking System (HTML, CSS, JS, Node.js, MySQL)</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

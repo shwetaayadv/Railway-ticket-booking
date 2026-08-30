@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f4f7;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* ---------- header ---------- */
+header {
+  background: #0b3d91;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.nav-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-wrap h1 {
+  font-size: 22px;
+}
+
+.nav-wrap h1 span {
+  color: #ffcc00;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-btn.active, .nav-btn:hover {
+  background: #ffcc00;
+  color: #0b3d91;
+  border-color: #ffcc00;
+  font-weight: 600;
+}
+
+/* ---------- main layout ---------- */
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin-bottom: 16px;
+  color: #0b3d91;
+}
+
+/* ---------- search form ---------- */
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.form-group input, .form-group select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.btn-group {
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  background: #0b3d91;
+  color: #fff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: #092c6b;
+}
+
+.btn-primary:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #0b3d91;
+  color: #0b3d91;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error-text {
+  color: #c0392b;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ---------- train results ---------- */
+.train-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.train-info h3 {
+  color: #0b3d91;
+  font-size: 17px;
+}
+
+.train-info p {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.train-timing {
+  text-align: center;
+  font-size: 14px;
+}
+
+.train-fare {
+  text-align: right;
+}
+
+.train-fare .price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0b3d91;
+}
+
+.class-tag {
+  display: inline-block;
+  background: #eaf0fb;
+  color: #0b3d91;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ---------- seat map ---------- */
+.hint {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 14px;
+}
+
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 500px;
+  margin-bottom: 20px;
+}
+
+.seat {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.seat.available { background: #2ecc71; }
+.seat.booked { background: #e74c3c; cursor: not-allowed; opacity: 0.7; }
+.seat.selected { background: #2980b9; }
+
+.seat-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #0b3d91;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+/* ---------- passenger form ---------- */
+.passenger-block {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.passenger-block h4 {
+  margin-bottom: 10px;
+  color: #0b3d91;
+  font-size: 14px;
+}
+
+/* ---------- confirmation ---------- */
+.confirm-card {
+  text-align: center;
+}
+
+.check-icon {
+  width: 60px;
+  height: 60px;
+  background: #2ecc71;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto 16px;
+}
+
+.pnr-box {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: #eaf0fb;
+  color: #0b3d91;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 12px 0;
+}
+
+/* ---------- bookings lookup ---------- */
+.pnr-lookup {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pnr-lookup input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.saved-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f7f8fa;
+  border: 1px solid #eee;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.saved-list button:hover {
+  background: #eaf0fb;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 13px;
+}
